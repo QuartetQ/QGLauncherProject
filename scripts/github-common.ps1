@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $script:GitHubOwner = "QuartetQ"
 $script:GitHubRepo = "QGLauncherProject"
