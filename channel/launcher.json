@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.3",
-    "tag":  "launcher-v0.2.3",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.3/QGLauncher.exe",
-    "sha256":  "bf6ec3188fc534cb1573911e9c04a6b1eebbd2be83a1f5b9f46fe29e5e27b254",
-    "size":  68282066,
-    "notes":  "Исправлено отображение картинки в новости: изображение показывается целиком без обрезки, подпись выровнена справа как в редакторе. Убрана надпись «НЕТ ФОТО» поверх выбранной картинки.",
-    "publishedAt":  "2026-12-07T13:42:26.3534902+03:00"
+    "version":  "0.2.4",
+    "tag":  "launcher-v0.2.4",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.4/QGLauncher.exe",
+    "sha256":  "92b186dbe9cb9d27fdf5ea8b4087ccee3515cfa5738cddcf07281d839935dd79",
+    "size":  68285057,
+    "notes":  "Лента новостей теперь берётся из последнего коммита GitHub и сразу показывает новые записи после публикации в QG Newsroom. Исправлена устаревшая лента из-за кэша GitHub.",
+    "publishedAt":  "2026-12-07T14:23:03.3706626+03:00"
 }
