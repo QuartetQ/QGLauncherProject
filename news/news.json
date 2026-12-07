@@ -1,7 +1,23 @@
 {
   "Version": 1,
-  "UpdatedAt": "2026-12-07T14:11:33.9983658+03:00",
+  "UpdatedAt": "2026-12-07T14:12:24.2967981+03:00",
   "Items": [
+    {
+      "Id": "d29efb84cf2c462390a682f9cb3bc7e6",
+      "Tag": "ЛАУНЧЕР",
+      "Date": "07 ДЕК 2026",
+      "Title": "Тестовый привет",
+      "Excerpt": "1 2 3",
+      "TextBeforeImage": "Всем привет!!!",
+      "TextAfterImage": "",
+      "ImagePath": "",
+      "ImageCaption": "",
+      "FontFamily": "Inter",
+      "BodyFontSize": 13.8,
+      "TitleFontFamily": "Oswald",
+      "TitleFontSize": 27,
+      "PublishedAt": "2026-12-07T14:12:24.2948218+03:00"
+    },
     {
       "Id": "0538b4373521479c9df8ecc85bc8605a",
       "Tag": "ЛАУНЧЕР",
