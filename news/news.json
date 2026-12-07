@@ -1,22 +1,22 @@
 {
   "Version": 1,
-  "UpdatedAt": "2026-12-07T12:44:02.4003586+03:00",
+  "UpdatedAt": "2026-12-07T13:58:02.7324902+03:00",
   "Items": [
     {
-      "Id": "0538b4373521479c9df8ecc85bc8605a",
+      "Id": "d29efb84cf2c462390a682f9cb3bc7e6",
       "Tag": "ЛАУНЧЕР",
-      "Date": "06 ДЕК 2026",
-      "Title": "Связь с поверхностью восстановлена",
-      "Excerpt": "Первый тестовый выпуск",
-      "TextBeforeImage": "4455455655656643",
-      "TextAfterImage": "Канал открыт. Дальше — только вперёд.\n\nСледите за обновлениями: следующие записи появятся здесь же.кееукеуукие",
-      "ImagePath": "media/0538b4373521479c9df8ecc85bc8605a.png",
-      "ImageCaption": "Терминал связи. Новости из бункера.",
+      "Date": "07 ДЕК 2026",
+      "Title": "Тестовый привет",
+      "Excerpt": "1 2 3",
+      "TextBeforeImage": "Всем привет!!!",
+      "TextAfterImage": "",
+      "ImagePath": "",
+      "ImageCaption": "",
       "FontFamily": "Inter",
       "BodyFontSize": 13.8,
       "TitleFontFamily": "Oswald",
       "TitleFontSize": 27,
-      "PublishedAt": "2026-12-06T18:55:47.3118164+03:00"
+      "PublishedAt": "2026-12-07T13:58:02.7235301+03:00"
     }
   ]
 }
