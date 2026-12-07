@@ -24,8 +24,8 @@
 помощник обновления. Если у вас осталась более ранняя копия 0.2.0, замените
 `QGLauncher.exe` вручную один раз — дальше обновления приходят автоматически.
 
-Текущая версия — **0.2.2** (исправлено самообновление и загрузка картинок
-новостей с GitHub).
+Текущая версия — **0.2.3** (исправлено отображение картинки и подписи в новости,
+самообновление и загрузка картинок с GitHub).
 
 ### Обновление игры
 
@@ -99,13 +99,13 @@ QG Newsroom (QGNewsAPP) — отдельное приложение для по�
 
 ```json
 {
-  "version": "0.2.2",
-  "tag": "launcher-v0.2.2",
-  "url": "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.2/QGLauncher.exe",
+  "version": "0.2.3",
+  "tag": "launcher-v0.2.3",
+  "url": "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.3/QGLauncher.exe",
   "sha256": "…",
-  "size": 68282030,
+  "size": 68282066,
   "notes": "Что нового",
-  "publishedAt": "2026-12-07T12:58:17+03:00"
+  "publishedAt": "2026-12-07T13:42:26+03:00"
 }
 ```
 
