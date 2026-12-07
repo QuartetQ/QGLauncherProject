@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "UpdatedAt": "2026-12-07T19:11:59.8907596+03:00",
+  "UpdatedAt": "2026-12-07T19:47:59.1643084+03:00",
   "Items": [
     {
       "Id": "0538b4373521479c9df8ecc85bc8605a",
@@ -13,10 +13,10 @@
       "ImagePath": "media/0538b4373521479c9df8ecc85bc8605a.png",
       "ImageCaption": "Терминал связи. Новости из бункера.",
       "FontFamily": "Inter",
-      "BodyFontSize": 13.8,
+      "BodyFontSize": 22,
       "TitleFontFamily": "Oswald",
       "TitleFontSize": 27,
-      "PublishedAt": "2026-12-07T19:11:49.7430757+03:00"
+      "PublishedAt": "2026-12-07T19:47:59.1611989+03:00"
     }
   ]
 }
