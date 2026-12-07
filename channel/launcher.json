@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.0",
-    "tag":  "launcher-v0.2.0",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.0/QGLauncher.exe",
-    "sha256":  "6d371a8665ca4db3adc328e407b8afdfc1023968a12ebfe4d742e6827dc75a02",
-    "size":  68281740,
-    "notes":  "Первый публичный лаунчер с автообновлением. Новости приходят с GitHub, добавлена проверка обновлений лаунчера и игры, SHA-256 и установка через временный помощник.",
-    "publishedAt":  "2026-12-06T05:07:48.9464404+03:00"
+    "version":  "0.2.1",
+    "tag":  "launcher-v0.2.1",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.1/QGLauncher.exe",
+    "sha256":  "81681251e3e51869b93c7d134de0b7efc0bf3a2d629e874dd75f293cd82dea6c",
+    "size":  68282044,
+    "notes":  "Исправлена загрузка картинок новостей с GitHub: изображения скачиваются в локальный кэш и работают офлайн. Добавлен кэш медиа и защита от пустых карточек.",
+    "publishedAt":  "2026-12-07T12:50:14.2825049+03:00"
 }
