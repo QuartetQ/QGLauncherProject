@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.1",
-    "tag":  "launcher-v0.2.1",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.1/QGLauncher.exe",
-    "sha256":  "81681251e3e51869b93c7d134de0b7efc0bf3a2d629e874dd75f293cd82dea6c",
-    "size":  68282044,
-    "notes":  "Исправлена загрузка картинок новостей с GitHub: изображения скачиваются в локальный кэш и работают офлайн. Добавлен кэш медиа и защита от пустых карточек.",
-    "publishedAt":  "2026-12-07T12:50:14.2825049+03:00"
+    "version":  "0.2.2",
+    "tag":  "launcher-v0.2.2",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.2/QGLauncher.exe",
+    "sha256":  "5d421b3f6858d0519df98746dfbbedddbf3e70a59d312013bcd006e05ce83d73",
+    "size":  68282030,
+    "notes":  "Исправлено самообновление: помощник обновления теперь пишется в UTF-8 с BOM и содержит только ASCII-команды. Добавлена загрузка картинок новостей с GitHub в локальный кэш (офлайн-просмотр).",
+    "publishedAt":  "2026-12-07T12:58:17.8640949+03:00"
 }
