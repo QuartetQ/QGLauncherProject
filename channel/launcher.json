@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.2",
-    "tag":  "launcher-v0.2.2",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.2/QGLauncher.exe",
-    "sha256":  "5d421b3f6858d0519df98746dfbbedddbf3e70a59d312013bcd006e05ce83d73",
-    "size":  68282030,
-    "notes":  "Исправлено самообновление: помощник обновления теперь пишется в UTF-8 с BOM и содержит только ASCII-команды. Добавлена загрузка картинок новостей с GitHub в локальный кэш (офлайн-просмотр).",
-    "publishedAt":  "2026-12-07T12:58:17.8640949+03:00"
+    "version":  "0.2.3",
+    "tag":  "launcher-v0.2.3",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.3/QGLauncher.exe",
+    "sha256":  "bf6ec3188fc534cb1573911e9c04a6b1eebbd2be83a1f5b9f46fe29e5e27b254",
+    "size":  68282066,
+    "notes":  "Исправлено отображение картинки в новости: изображение показывается целиком без обрезки, подпись выровнена справа как в редакторе. Убрана надпись «НЕТ ФОТО» поверх выбранной картинки.",
+    "publishedAt":  "2026-12-07T13:42:26.3534902+03:00"
 }
