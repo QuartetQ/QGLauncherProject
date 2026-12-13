@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>QGLauncher</AssemblyName>
+    <RootNamespace>FTBELauncher</RootNamespace>
+    <ApplicationIcon>Assets\Images\ftb.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.2.9</Version>
+    <FileVersion>0.2.9.0</FileVersion>
+    <AssemblyVersion>0.2.9.0</AssemblyVersion>
+    <Authors>QUARGAME</Authors>
+    <Company>QUARGAME</Company>
+    <Product>From the Bunker — Launcher</Product>
+    <Description>Лаунчер игры «From the Bunker: Начало конца».</Description>
+    <Copyright>QUARGAME</Copyright>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**\*" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FTBCommunityToken)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>FTBCommunityToken</_Parameter1>
+      <_Parameter2>$(FTBCommunityToken)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FTBDevTokenSecret)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>FTBDevTokenSecret</_Parameter1>
+      <_Parameter2>$(FTBDevTokenSecret)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>
