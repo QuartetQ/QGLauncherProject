@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.6",
-    "tag":  "launcher-v0.2.6",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.6/QGLauncher.exe",
-    "sha256":  "365acfdc4ae4e8c0310c722519cd39a139f256aabeedcbed7ae568e09c9c044d",
-    "size":  68642591,
-    "notes":  "Безопасность: убрано автоматическое создание служебного owner-аккаунта, добавлена смена пароля и миграция старых копий аккаунта.",
-    "publishedAt":  "2026-12-13T03:19:54.7857766Z"
+    "version":  "0.2.7",
+    "tag":  "launcher-v0.2.7",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.7/QGLauncher.exe",
+    "sha256":  "a96a5a2cff81fda853469d9a57eeca12ba87f16bd7506da102a28d01d55153c2",
+    "size":  68642579,
+    "notes":  "Безопасность: закрыт вход в owner через регистрацию ника из общего реестра, роли из реестра больше не применяются без подписи.",
+    "publishedAt":  "2026-12-13T03:27:16.8912081Z"
 }
