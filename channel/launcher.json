@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.4",
-    "tag":  "launcher-v0.2.4",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.4/QGLauncher.exe",
-    "sha256":  "92b186dbe9cb9d27fdf5ea8b4087ccee3515cfa5738cddcf07281d839935dd79",
-    "size":  68285057,
-    "notes":  "Лента новостей теперь берётся из последнего коммита GitHub и сразу показывает новые записи после публикации в QG Newsroom. Исправлена устаревшая лента из-за кэша GitHub.",
-    "publishedAt":  "2026-12-07T14:23:03.3706626+03:00"
+    "version":  "0.2.5",
+    "tag":  "launcher-v0.2.5",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.5/QGLauncher.exe",
+    "sha256":  "654850645b8e8b534a6d375993d886e63a96e5bc461d41d961ae7569c0ddf659",
+    "size":  68641635,
+    "notes":  "Коммуникатор, поиск игроков и уведомления, автовход, синхронизация сообщества через приватный репозиторий.",
+    "publishedAt":  "2026-12-13T02:06:55.7581769Z"
 }
