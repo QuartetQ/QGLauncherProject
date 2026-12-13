@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.5",
-    "tag":  "launcher-v0.2.5",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.5/QGLauncher.exe",
-    "sha256":  "654850645b8e8b534a6d375993d886e63a96e5bc461d41d961ae7569c0ddf659",
-    "size":  68641635,
-    "notes":  "Коммуникатор, поиск игроков и уведомления, автовход, синхронизация сообщества через приватный репозиторий.",
-    "publishedAt":  "2026-12-13T02:06:55.7581769Z"
+    "version":  "0.2.6",
+    "tag":  "launcher-v0.2.6",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.6/QGLauncher.exe",
+    "sha256":  "365acfdc4ae4e8c0310c722519cd39a139f256aabeedcbed7ae568e09c9c044d",
+    "size":  68642591,
+    "notes":  "Безопасность: убрано автоматическое создание служебного owner-аккаунта, добавлена смена пароля и миграция старых копий аккаунта.",
+    "publishedAt":  "2026-12-13T03:19:54.7857766Z"
 }
