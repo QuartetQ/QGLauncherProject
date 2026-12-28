@@ -1,9 +1,9 @@
 {
-    "version":  "0.2.8",
-    "tag":  "launcher-v0.2.8",
-    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.8/QGLauncher.exe",
-    "sha256":  "40e0c3b84e9232afaad7e99e4636f453c13f960fc00af95be84c1c58fcdc0ea1",
-    "size":  68650850,
-    "notes":  "Ключи аккаунтов и подписанные роли: роль привязана к ключу, а не к нику. Запрет одинаковых ников при регистрации и проверка подписи ролей.",
-    "publishedAt":  "2026-12-13T03:59:40.9956854Z"
+    "version":  "0.2.9",
+    "tag":  "launcher-v0.2.9",
+    "url":  "https://github.com/QuartetQ/QGLauncherProject/releases/download/launcher-v0.2.9/QGLauncher.exe",
+    "sha256":  "41f8c0b3201dff327e6765a96b9ac5688f920b6c3aba8d2eda885ebceedf9cb7",
+    "size":  69612890,
+    "notes":  "Новый брендинг: логотип команды QUARGAME в шапке лаунчера и на экране входа (увеличен, без рамки), Bunker-знак для игры в библиотеке, новая иконка приложения и оранжевое свечение логотипов. Коммуникатор: звук уведомления при новом сообщении (когда лаунчер свёрнут или перекрыт другими окнами), статус «в сети» теперь только при запущенном лаунчере.",
+    "publishedAt":  "2026-12-28T22:47:51.8213191+03:00"
 }
