@@ -45,8 +45,8 @@
           <!-- Бренд / зона перетаскивания -->
           <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <StackPanel Orientation="Horizontal" Margin="20,0,12,0" VerticalAlignment="Center">
-              <Grid Width="42" Height="42">
-                <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
+              <Grid Width="54" Height="54">
+                <Image Source="/Assets/Images/logo-mark.png" Width="44" Height="44"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
                     <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />
@@ -1054,8 +1054,8 @@
                 Padding="28,24">
           <StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-              <Grid Width="42" Height="42">
-                <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
+              <Grid Width="54" Height="54">
+                <Image Source="/Assets/Images/logo-mark.png" Width="44" Height="44"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
                     <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />

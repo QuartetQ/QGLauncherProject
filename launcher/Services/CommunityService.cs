@@ -146,9 +146,9 @@ public sealed class CommunityService
         {
             return _repository.Users
                 .Where(user => !user.Login.Equals(currentLogin, StringComparison.OrdinalIgnoreCase))
+                .Select(CloneWithPresence)
                 .OrderByDescending(user => user.Online)
                 .ThenBy(user => user.Login, StringComparer.OrdinalIgnoreCase)
-                .Select(Clone)
                 .ToList();
         }
     }
@@ -158,7 +158,7 @@ public sealed class CommunityService
         lock (_sync)
         {
             var user = FindUser(login);
-            return user is null ? null : Clone(user);
+            return user is null ? null : CloneWithPresence(user);
         }
     }
 
@@ -167,7 +167,7 @@ public sealed class CommunityService
         lock (_sync)
         {
             var user = FindUserByAccountId(accountId);
-            return user is null ? null : Clone(user);
+            return user is null ? null : CloneWithPresence(user);
         }
     }
 
@@ -541,6 +541,32 @@ public sealed class CommunityService
                 message.To.Equals(other, StringComparison.OrdinalIgnoreCase)) ||
                (message.From.Equals(other, StringComparison.OrdinalIgnoreCase) &&
                 message.To.Equals(me, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// A user counts as "online" only while their launcher keeps refreshing
+    /// presence (heartbeat). Stale online flags from closed or crashed
+    /// sessions expire after this timeout.
+    /// </summary>
+    public static readonly TimeSpan PresenceTimeout = TimeSpan.FromSeconds(90);
+
+    /// <summary>True when the user is marked online with a fresh heartbeat.</summary>
+    public static bool IsPresenceFresh(CommunityUser user)
+    {
+        if (user is null || !user.Online)
+        {
+            return false;
+        }
+
+        var seen = ParseUtc(user.LastSeenUtc);
+        return seen != DateTime.MinValue && (DateTime.UtcNow - seen) <= PresenceTimeout;
+    }
+
+    private static CommunityUser CloneWithPresence(CommunityUser user)
+    {
+        var clone = Clone(user);
+        clone.Online = IsPresenceFresh(user);
+        return clone;
     }
 
     private static CommunityUser Clone(CommunityUser user) => new()

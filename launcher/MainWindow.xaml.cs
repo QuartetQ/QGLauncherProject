@@ -35,6 +35,13 @@ public partial class MainWindow : Window
     private List<CommunicatorUserVm> _communicatorAllUsers = new();
     private bool _remoteSyncBusy;
     private string _remoteLastError = "";
+    private readonly DispatcherTimer _presenceTimer;
+    private int _lastUnreadTotal;
+    private bool _notifyBaselineReady;
+    private static bool _notifySoundExtracted;
+    private const uint SndAsync = 0x0001;
+    private const uint SndNoDefault = 0x0002;
+    private const uint SndFileName = 0x00020000;
 
     private LauncherConfig _config;
     private Action? _modalPrimaryCallback;
@@ -72,6 +79,10 @@ public partial class MainWindow : Window
         _remoteTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
         _remoteTimer.Tick += RemoteTimer_Tick;
         _remoteTimer.Start();
+
+        _presenceTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+        _presenceTimer.Tick += PresenceTimer_Tick;
+        _presenceTimer.Start();
 
         Loaded += MainWindow_Loaded;
         Activated += MainWindow_Activated;
@@ -168,6 +179,7 @@ public partial class MainWindow : Window
             LoginHost.Visibility = Visibility.Collapsed;
             _community.SyncLocalAccounts();
             _community.SetOnline(restoredSession.Login, true);
+            _notifyBaselineReady = false;
             UpdateAccountUi();
             UpdateCommunicatorBadge();
             _ = SyncRemoteAsync(silent: true);
@@ -204,6 +216,7 @@ public partial class MainWindow : Window
         _isClosed = true;
         _toastTimer.Stop();
         _communityTimer.Stop();
+        _presenceTimer.Stop();
 
         if (_devSession is not null)
         {
@@ -708,6 +721,7 @@ public partial class MainWindow : Window
 
         _community.SyncLocalAccounts();
         _community.SetOnline(session.Login, true);
+        _notifyBaselineReady = false;
 
         LoginHost.Visibility = Visibility.Collapsed;
         UpdateAccountUi();
@@ -832,6 +846,8 @@ public partial class MainWindow : Window
 
         DevAuthService.ForgetSession();
         _devSession = null;
+        _notifyBaselineReady = false;
+        _lastUnreadTotal = 0;
         _selectedChatLogin = null;
         ChatMessagesControl.ItemsSource = null;
         UpdateAccountUi();
@@ -956,6 +972,7 @@ public partial class MainWindow : Window
 
         _community.Reload();
         UpdateCommunicatorBadge();
+        TrackIncomingMessages();
 
         if (CommunicatorPage.Visibility == Visibility.Visible)
         {
@@ -995,12 +1012,14 @@ public partial class MainWindow : Window
             if (pull.Repository is not null)
             {
                 _community.MergeFrom(pull.Repository);
+                TrackIncomingMessages();
             }
 
             var rolesPull = await _remoteCommunity.PullRolesAsync();
             await SyncRolesAsync(rolesPull, silent);
 
             _community.SyncLocalAccounts();
+            _community.SetOnline(_devSession.Login, true);
 
             var snapshot = _community.Snapshot();
             CommunityService.TrimForRemote(snapshot);
@@ -1229,6 +1248,7 @@ public partial class MainWindow : Window
         RefreshChatMessages();
         UpdateRoleButtons();
         UpdateCommunicatorBadge();
+        TrackIncomingMessages();
     }
 
     private void ApplyCommunicatorFilter()
@@ -1273,6 +1293,130 @@ public partial class MainWindow : Window
         var unread = _community.GetTotalUnread(_devSession.Login);
         CommunicatorUnreadBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
         CommunicatorUnreadText.Text = unread > 99 ? "99+" : unread.ToString();
+    }
+
+    private void PresenceTimer_Tick(object? sender, EventArgs e)
+    {
+        if (_devSession is null)
+        {
+            return;
+        }
+
+        _community.SetOnline(_devSession.Login, true);
+    }
+
+    /// <summary>
+    /// Tracks unread incoming messages and plays the notification ringtone
+    /// when a new one arrives while the launcher is minimized or covered
+    /// by other applications.
+    /// </summary>
+    private void TrackIncomingMessages()
+    {
+        if (_devSession is null)
+        {
+            _notifyBaselineReady = false;
+            _lastUnreadTotal = 0;
+            return;
+        }
+
+        var unread = _community.GetTotalUnread(_devSession.Login);
+        if (!_notifyBaselineReady)
+        {
+            _lastUnreadTotal = unread;
+            _notifyBaselineReady = true;
+            return;
+        }
+
+        if (unread > _lastUnreadTotal && IsLauncherHiddenOrCovered())
+        {
+            PlayNotifySound();
+        }
+
+        _lastUnreadTotal = unread;
+    }
+
+    private bool IsLauncherHiddenOrCovered()
+    {
+        var hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd == IntPtr.Zero || !IsWindowVisible(hwnd) || IsIconic(hwnd))
+        {
+            return true;
+        }
+
+        if (GetForegroundWindow() == hwnd)
+        {
+            return false;
+        }
+
+        if (!GetWindowRect(hwnd, out var rect))
+        {
+            return false;
+        }
+
+        // The launcher counts as visible while at least one sampled point of
+        // its rectangle belongs to this window; otherwise other apps cover it.
+        for (var iy = 1; iy <= 3; iy++)
+        {
+            for (var ix = 1; ix <= 3; ix++)
+            {
+                var point = new NativePoint
+                {
+                    X = rect.Left + (rect.Right - rect.Left) * ix / 4,
+                    Y = rect.Top + (rect.Bottom - rect.Top) * iy / 4
+                };
+                var hit = WindowFromPoint(point);
+                if (hit != IntPtr.Zero && GetAncestor(hit, 2) == hwnd)
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static void PlayNotifySound()
+    {
+        try
+        {
+            var path = EnsureNotifySoundFile();
+            if (!string.IsNullOrEmpty(path))
+            {
+                PlaySound(path, IntPtr.Zero, SndFileName | SndAsync | SndNoDefault);
+            }
+        }
+        catch
+        {
+            // A missing sound must never break message delivery.
+        }
+    }
+
+    private static string EnsureNotifySoundFile()
+    {
+        var folder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FTBLauncher");
+        Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, "notify-ringtone.wav");
+        if (_notifySoundExtracted && File.Exists(path))
+        {
+            return path;
+        }
+
+        var resource = Application.GetResourceStream(
+            new Uri("pack://application:,,,/Assets/Sounds/notify-ringtone.wav", UriKind.Absolute));
+        if (resource is null)
+        {
+            return "";
+        }
+
+        using (var stream = resource.Stream)
+        using (var file = File.Create(path))
+        {
+            stream.CopyTo(file);
+        }
+
+        _notifySoundExtracted = true;
+        return path;
     }
 
     private void CommunicatorUsersList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -2609,4 +2753,25 @@ public partial class MainWindow : Window
 
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     private static extern bool GetMonitorInfo(IntPtr hMonitor, ref NativeMonitorInfo lpmi);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr WindowFromPoint(NativePoint point);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr hwnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(IntPtr hwnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr hwnd, out NativeRect rect);
+
+    [DllImport("winmm.dll", CharSet = CharSet.Unicode, EntryPoint = "PlaySoundW")]
+    private static extern bool PlaySound(string pszSound, IntPtr hmod, uint fdwSound);
 }
