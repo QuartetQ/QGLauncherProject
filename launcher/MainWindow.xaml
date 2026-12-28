@@ -50,7 +50,7 @@
                 <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
-                    <DropShadowEffect Color="#C6FF4D" BlurRadius="14" ShadowDepth="0" Opacity="0.45" />
+                    <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />
                   </Image.Effect>
                 </Image>
               </Border>
@@ -1060,7 +1060,7 @@
                 <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
-                    <DropShadowEffect Color="#C6FF4D" BlurRadius="14" ShadowDepth="0" Opacity="0.45" />
+                    <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />
                   </Image.Effect>
                 </Image>
               </Border>
