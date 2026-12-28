@@ -45,15 +45,14 @@
           <!-- Бренд / зона перетаскивания -->
           <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <StackPanel Orientation="Horizontal" Margin="20,0,12,0" VerticalAlignment="Center">
-              <Border Width="42" Height="42" Background="#0C110A"
-                      BorderBrush="{StaticResource Line2}" BorderThickness="1">
+              <Grid Width="42" Height="42">
                 <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
                     <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />
                   </Image.Effect>
                 </Image>
-              </Border>
+              </Grid>
               <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="QUARGAME" FontFamily="{StaticResource DisplayFont}"
                            FontSize="18" Foreground="{StaticResource Text}" />
@@ -100,7 +99,7 @@
                 </Grid.ColumnDefinitions>
                 <Border Width="38" Height="38" Background="#0B1008"
                         BorderBrush="{StaticResource Line2}" BorderThickness="1">
-                  <Image Source="/Assets/Images/logo-mark.png" Width="26" Height="26" />
+                  <Image Source="/Assets/Images/game-logo.png" Width="26" Height="26" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="11,0,6,0" VerticalAlignment="Center">
                   <TextBlock Text="FROM THE BUNKER" FontFamily="{StaticResource BodySemiBoldFont}"
@@ -1055,15 +1054,14 @@
                 Padding="28,24">
           <StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-              <Border Width="42" Height="42" Background="#0C110A"
-                      BorderBrush="{StaticResource Line2}" BorderThickness="1">
+              <Grid Width="42" Height="42">
                 <Image Source="/Assets/Images/logo-mark.png" Width="30" Height="30"
                        RenderOptions.BitmapScalingMode="HighQuality">
                   <Image.Effect>
                     <DropShadowEffect Color="#FFB02E" BlurRadius="16" ShadowDepth="0" Opacity="0.75" />
                   </Image.Effect>
                 </Image>
-              </Border>
+              </Grid>
               <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="QUARGAME" FontFamily="{StaticResource DisplayFont}"
                            FontSize="18" Foreground="{StaticResource Text}" />
